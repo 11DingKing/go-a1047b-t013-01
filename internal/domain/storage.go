@@ -25,7 +25,7 @@ func NewStorageLocation(id, zone string, capacity int) *StorageLocation {
 
 // UsedSlots returns the total of reserved plus confirmed slots.
 func (s *StorageLocation) UsedSlots() int {
-	return len(s.Confirmed)
+	return len(s.Reserved) + len(s.Confirmed)
 }
 
 // CanReserve reports whether a slot is available for a new reservation.
